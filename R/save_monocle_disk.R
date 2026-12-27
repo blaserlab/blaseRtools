@@ -1,5 +1,10 @@
 #' @title Save a monocle3 cds object on disk
-#' @description CDS objects can be large and because they are normally stored in memory this can lead to prolonged loading time and possibly system crashes.  Use this function to save a monocle cds object to disk.  The expected usage is to provide the function a cds object to save, and two directories.  These directories should be within a datapackage project, but this is not strictly required.  The extdata directory is where the cds data will be saved.  This *must* be within inst (so, inst/extdata) for it to be installed and loaded with the data package using project_data.  The data directory is where normal .rda files are saved for typical R objects.  This will be a placeholder object with the same name.  The purpose is to permit documentation of the cds object and to mitigate namespace conflicts.  When the real object is loaded, the placeholder is overwritten.
+#' @description
+#' Save a monocle3 cell data set with a BPCells counts matrix in a data
+#' package's `inst/extdata` directory. The matching `.rda` file in `data`
+#' contains a placeholder for documentation. To restore the cell data set,
+#' pass its installed directory under `extdata` to
+#' `monocle3::load_monocle_objects()`.
 #' @param cds_disk The cds object to save to disk.
 #' @param data_directory The package data directory to save to.
 #' @param extdata_directory The package extdata directory to save to.

@@ -507,3 +507,10 @@
 
 * SummarizedHeatmap class, plotting functions, tests, and vignette split out into their own package; removed from blaseRtools
 * updated bb_goenrichment to return classicFisher results as numeric values
+
+# blaseRtools 0.0.0.9212
+
+* Removed the blaseRtemplates dependency. The deprecated `project_data()`
+  now stops with instructions for attaching installed packages with projectData.
+* Removed the legacy helpers `make_pointers()`, `loadRData()` and
+  `deconflict_datapkg()`.

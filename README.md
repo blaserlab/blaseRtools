@@ -4,24 +4,38 @@ This R package includes commonly used functions for R analysis in the Blaser Lab
 
 ## Installation
 
-You can install the latest version of blaseRtools with:
+Install the latest published version from the lab's R-universe repository.
 
-``` r
-# using base function
-install.packages('blaseRtools', repos = c('https://blaserlab.r-universe.dev', 'https://cloud.r-project.org'))
-
-# or if using blaseRtemplates function
-blaseRtemplates::install_one_package("blaseRtools", "new")
-
+```r
+install.packages(
+  "blaseRtools",
+  repos = c("https://blaserlab.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
 
+## Migrating calls to `project_data()`
 
+As of 0.0.0.9212, `project_data()` stops with migration instructions.
+Install your data packages separately. In a lab project with the packages
+already cached, you can use `rcommons` to add them to the project library.
+Then use `projectData` to attach the installed packages by name.
 
-## Useage
+```r
+# Replace these example names with your data package names.
+packages <- c("studyData", "referenceData")
+rcommons::install(packages, mode = "cache")
+# If prompted to restart R, restart before running the next line.
+projectData::data_attach(c("studyData", "referenceData"), suffix = c(NA, ".ref"))
+```
 
-All commonly used functions for the end user are prefixed "bb_".  If you load the blaseRtools package and supporting data with 
+The `suffix` argument adds aliases for the reference collection.
+Use `NA` for a collection that needs no suffix. For disk-backed Monocle 3
+objects, check the data package's loading instructions. An old placeholder
+`.rda` file alone cannot restore the object.
 
-Then if you run ``library("blaseRtools")``` you can access functions by typing "bb_" and an autocomplete window with selections should pop up.
+## Usage
+
+After `library(blaseRtools)`, type `bb_` in RStudio to see available functions.
 
 Functions related to the "Ape" and "Trace" classes are prefixed "Ape." and "Trace.", respectively.
 
